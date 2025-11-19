@@ -4,6 +4,8 @@ const path = require('path');
 const BN = require('bn.js');
 const yargs = require('yargs/yargs');
 const { hideBin } = require('yargs/helpers');
+const { Keyring } = require('@polkadot/keyring');
+const keyring = new Keyring({ type: 'sr25519', ss58Format: 42 });
 
 const argv = yargs(hideBin(process.argv))
   .usage('Run smoke tests using a given Gateway environment')
@@ -66,6 +68,23 @@ async function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+function convertToBaseUnits(xAvt) {
+  if (argv.gateway === 'truth' || argv.gateway === 'truthTestnet') {
+    return new BN(xAvt.toString()).mul(new BN('10000000000'));
+  } else {
+    return new BN(xAvt.toString()).mul(new BN('1000000000000000000'));
+  }
+}
+
+async function remoteSigner(data, signerAddress, totalAccounts) {
+  totalAccounts = totalAccounts || accounts;
+  const signerSuri = Object.keys(totalAccounts).flatMap(a =>
+    totalAccounts[a].address === signerAddress ? [totalAccounts[a].seed] : []
+  )[0];
+  const signer = keyring.addFromUri(signerSuri);
+  return signer.sign(data);
+}
+
 // keep alphabetical
 module.exports = {
   ACCOUNTS: accounts,
@@ -75,6 +94,8 @@ module.exports = {
   bnEquals,
   BN,
   confirmStatus,
+  convertToBaseUnits,
+  remoteSigner,
   sleep,
   token
 };
