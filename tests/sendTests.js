@@ -1,1 +1,2 @@
-require('./sendApiTest/sendTx.js');
+require('./sendApiTest/transferAndLower.js');
+require('./sendApiTest/nft.js');

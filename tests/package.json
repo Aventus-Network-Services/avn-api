@@ -4,6 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "indexTests": "mocha --timeout 20000000 \"indexTests.js\" --gateway",
+    "indexTests:dev": "mocha --timeout 20000000 \"indexTests.js\" -- --gateway dev",
+    "test": "npm run indexTests",
     "queryTests": "mocha --timeout 20000000 \"queryTests.js\" --gateway",
     "queryTests:dev": "mocha --timeout 20000000 \"queryTests.js\" -- --gateway dev",
     "test:query": "npm run queryTests",
