@@ -5,3 +5,6 @@ require('./queryApiTest/currentBlock.js');
 require('./queryApiTest/nft.js');
 require('./queryApiTest/nonceInfo.js');
 require('./queryApiTest/totals.js');
+require('./sendApiTest/lower.js');
+require('./sendApiTest/nft.js');
+require('./sendApiTest/transfer.js');

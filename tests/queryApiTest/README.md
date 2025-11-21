@@ -79,4 +79,4 @@
 npm install 
 
 # Run all query tests
-npm run queryTests
+npm run test:query
