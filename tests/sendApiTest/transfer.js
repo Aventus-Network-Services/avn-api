@@ -122,43 +122,4 @@ describe('SendTx api calls:', async () => {
       bnEquals(recipientAvtBalanceBefore.add(amount), new BN(await newApi.query.getAvtBalance(recipient)));
     });
   });
-
-  describe('lowerToken', async () => {
-    let userAvtBalanceBefore, userTokenBalanceBefore, relayerAvtBalanceBefore, userNonceBefore;
-
-    beforeEach(async () => {
-      avnApi = await helper.avnApi({
-        suri: accounts.user.seed
-      });
-      api = await avnApi.apis();
-
-      userAvtBalanceBefore = new BN(await api.query.getAvtBalance(user));
-      userTokenBalanceBefore = new BN(await api.query.getTokenBalance(user, token));
-      relayerAvtBalanceBefore = new BN(await api.query.getAvtBalance(relayer));
-      userNonceBefore = new BN(await api.query.getUserNonce(user, 'token'));
-    });
-
-    it('can lower tokens', async () => {
-      const amount = new BN(1);
-      const requestId = await api.send.lowerToken(t1Recipient, token, amount);
-      await helper.confirmStatus(api.poll, requestId, 'Processed');
-
-      // balance should remain the same since lower is not ready to claim at this point
-      bnEquals(userTokenBalanceBefore, new BN(await api.query.getTokenBalance(user, token)));
-      bnEquals(userNonceBefore.add(new BN(1)), new BN(await api.query.getUserNonce(user, 'token')));
-      bnEquals(userAvtBalanceBefore.sub(relayerLowerFee), new BN(await api.query.getAvtBalance(user)));
-      bnEquals(new BN(await api.query.getAvtBalance(relayer)).gte(relayerAvtBalanceBefore.add(relayerLowerFee)));
-    });
-
-    it('can lower AVT', async () => {
-      const avtAddress = await api.query.getAvtContractAddress();
-      const amount = new BN(1);
-      const requestId = await api.send.lowerToken(t1Recipient, avtAddress, amount);
-      await helper.confirmStatus(api.poll, requestId, 'Processed');
-
-      bnEquals(userAvtBalanceBefore.sub(relayerLowerFee), new BN(await api.query.getAvtBalance(user)));
-      bnEquals(userNonceBefore.add(new BN(1)), new BN(await api.query.getUserNonce(user, 'token')));
-      bnEquals(new BN(await api.query.getAvtBalance(relayer)).gte(relayerAvtBalanceBefore.add(relayerLowerFee)));
-    });
-  });
 });

@@ -4,15 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "indexTests": "mocha --timeout 20000000 \"indexTests.js\" --gateway",
-    "indexTests:dev": "mocha --timeout 20000000 \"indexTests.js\" -- --gateway dev",
-    "test": "npm run indexTests",
-    "queryTests": "mocha --timeout 20000000 \"queryTests.js\" --gateway",
-    "queryTests:dev": "mocha --timeout 20000000 \"queryTests.js\" -- --gateway dev",
-    "test:query": "npm run queryTests",
-    "sendTests": "mocha --timeout 20000000 \"sendTests.js\" --gateway",
-    "sendTests:dev": "mocha --timeout 20000000 \"sendTests.js\" -- --gateway dev",
-    "test:send": "npm run sendTests",
+    "test": "mocha --timeout 20000000 \"indexTests.js\" --gateway",
+    "test:send": "mocha --timeout 20000000 \"sendApiTest/sendTests.js\" --gateway",
+    "test:query": "mocha --timeout 20000000 \"queryApiTest/queryTests.js\" --gateway",
     "pretty": "prettier --config ./.prettierrc.json --check \"**/*.{js,json}\"",
     "pretty:fix": "prettier --config ./.prettierrc.json --write \"**/*.{js,json}\"",
     "format": "npm run pretty:fix"
@@ -22,7 +16,8 @@
   "type": "commonjs",
   "dependencies": {
     "avn-api": "^5.7.0",
-    "chai": "^4.5.0"
+    "chai": "^4.5.0",
+    "yargs": "^18.0.0"
   },
   "devDependencies": {
     "mocha": "^11.7.5"
