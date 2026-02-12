@@ -403,4 +403,4 @@ async function sleep(ms) {
 ```
 
 ## Further information
-Check the [docs](https://aventus-network-services.github.io/avn-gateway-docs/)
+Check the [docs](https://gatewaydocs.aventus.io/docs/intro/)
