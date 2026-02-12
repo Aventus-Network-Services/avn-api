@@ -403,4 +403,4 @@ async function sleep(ms) {
 ```
 
 ## Further information
-Check the [docs](https://gatewaydocs.aventus.io/docs/intro/){:target="_blank"}
+Check the [docs](https://gatewaydocs.aventus.io/docs/intro/)
